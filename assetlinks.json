@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.annie33600_boop.twa",
+        "sha256_cert_fingerprints": ["0D:A1:25:3B:0F:CB:C8:66:1E:C0:E5:F8:54:B5:16:97:FE:DB:E6:98:AF:05:00:B7:09:3C:22:58:E5:10:A6:31"]
+      }
+    }]
