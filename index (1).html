@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<title>Aurum: You are rich</title>
+<meta name="claude:search" content="A luxury one-tap status app. Tap the gold seal to reveal the words You are rich and a black membership card with your name.">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070305;--gold:#e8c878;--text:#f7eed8;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 35%,#4a0c1f,var(--bg) 70%) fixed var(--bg);color:var(--text);font-family:'Cormorant Garamond',Georgia,serif;text-align:center;font-size:1.25rem}
+main{height:100%;min-height:620px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:32px 24px}
+.gold{font-family:Cinzel,Georgia,serif;background:linear-gradient(110deg,#8a6a2a 20%,#e8c878 40%,#fff6d5 50%,#e8c878 60%,#8a6a2a 80%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite;margin:0;letter-spacing:.08em}
+@keyframes shine{to{background-position:-250% 0}}
+h1{font-size:2.8rem}
+#seal{width:190px;height:190px;border-radius:50%;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:10px;background:#14060b;color:var(--gold);font:700 1.5rem Cinzel,Georgia,serif;letter-spacing:.2em;cursor:pointer}
+#seal:active{transform:scale(.96)}
+input{font:inherit;text-align:center;background:none;border:0;border-bottom:1px solid var(--gold);color:var(--text);width:240px;padding:6px}
+.card{width:min(330px,100%);aspect-ratio:1.6;border-radius:16px;background:linear-gradient(135deg,#1c1a16,#000 60%,#26200f);border:1px solid var(--gold);padding:20px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font-family:Cinzel,Georgia,serif;color:var(--gold);box-shadow:0 24px 60px #000a}
+#after{display:none;flex-direction:column;align-items:center;gap:26px;animation:in 1.6s ease both}
+@keyframes in{from{opacity:0;transform:scale(.92)}}
+#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.door{position:fixed;top:0;bottom:0;width:50%;z-index:5;pointer-events:none;background:repeating-linear-gradient(90deg,#14110a 0 22px,#1d180d 22px 24px);transition:transform 1.6s cubic-bezier(.7,0,.2,1);display:none}
+.l{left:0;border-right:3px solid var(--gold)}.r{right:0;border-left:3px solid var(--gold)}
+.shut .door{display:block}.open .l{transform:translateX(-101%)}.open .r{transform:translateX(101%)}
+.card{transition:transform .15s;touch-action:none}
+#line{margin:0;max-width:320px;font-size:1.4rem;line-height:1.4}
+#streak{color:var(--gold);font-size:1rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body::after{content:"";position:fixed;inset:12px;border:1px solid #e8c87888;outline:1px solid #e8c87844;outline-offset:4px;pointer-events:none}
+h1{font-size:3.2rem;filter:drop-shadow(0 0 18px #e8c87855)}
+#seal{background:radial-gradient(circle at 35% 28%,#fff6d5,#e8c878 35%,#9a7226 70%,#5c3f10);color:#2a0710;border:0;outline-offset:12px;animation:glow 2.6s ease-in-out infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 25px #e8c87844}50%{box-shadow:0 0 70px #e8c878aa}}
+.card{position:relative;overflow:hidden;background:linear-gradient(135deg,#4a0c1f,#12050a 50%,#000);border:2px solid var(--gold);box-shadow:0 24px 70px #000c,0 0 45px #e8c87833}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,#fff3c955 50%,transparent 60%) 200% 0/250% 100% no-repeat;animation:sweep 3.5s ease-in-out infinite}
+@keyframes sweep{to{background-position:-100% 0}}
+.crown{width:92px;height:62px;flex:none;filter:drop-shadow(0 0 14px #e8c87877)}
+</style>
+</head>
+<body>
+<canvas id="dust" aria-hidden="true"></canvas><div class="door l"></div><div class="door r"></div>
+<main>
+<div id="before" style="display:contents">
+<svg class="crown" viewBox="0 0 92 62" aria-hidden="true"><path fill="#e8c878" d="M8 48 2 12l24 18L46 4l20 26 24-18-6 36zM8 53h76v7H8z"/><path fill="#fff" stroke="#4a0c1f" stroke-width="1.5" d="M46 27l9 11-9 13-9-13z"/><path fill="none" stroke="#c9a24f" d="M37 38h18M46 27v24"/></svg><h1 class="gold">AURUM</h1>
+<input id="name" maxlength="22" placeholder="Your name" aria-label="Your name">
+<button id="seal">TAP</button>
+</div>
+<div id="after">
+<svg class="crown" viewBox="0 0 92 62" aria-hidden="true"><path fill="#e8c878" d="M8 48 2 12l24 18L46 4l20 26 24-18-6 36zM8 53h76v7H8z"/><path fill="#fff" stroke="#4a0c1f" stroke-width="1.5" d="M46 27l9 11-9 13-9-13z"/><path fill="none" stroke="#c9a24f" d="M37 38h18M46 27v24"/></svg><h1 class="gold">You are rich</h1>
+<div class="card"><span>AURUM</span><span id="who" style="font-size:1.3rem;color:#f7eed8"></span><span id="no" style="font-size:.85rem;letter-spacing:.12em;white-space:pre-wrap"></span></div>
+<p id="line"></p><span id="streak"></span>
+</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+$('name').value=get('au_name')||'';
+const pick=s=>{const u=new Uint32Array(1);crypto.getRandomValues(u);return s[u[0]%s.length]};
+let code=get('au_code');
+if(!code){const A='Velvet Obsidian Midnight Ivory Crimson Silent Royal Hidden Eternal Secret Golden Shadow Imperial Lunar Sacred Phantom'.split(' '),B='Falcon Orchid Sphinx Raven Lotus Panther Oracle Phoenix Serpent Tiger Comet Cipher Lion Pearl Ember Key'.split(' '),G='✦✧◆◇❖✶✺☽☾♜♛♞⚜△▽◎';code=pick(A)+' '+pick(B)+'  '+Array.from({length:5},()=>pick([...G])+'\uFE0E').join('');set('au_code',code)}
+function chime(){try{const a=new AudioContext();[523,659,784,1047].forEach((f,i)=>{const o=a.createOscillator(),g=a.createGain(),t=a.currentTime+i*.18;o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+1.8);o.connect(g).connect(a.destination);o.start(t);o.stop(t+1.8)})}catch(e){}}
+$('seal').onclick=()=>{const n=$('name').value.trim()||'Esteemed Member';set('au_name',$('name').value);$('who').textContent=n;$('no').textContent=code;$('before').style.display='none';$('after').style.display='flex';chime();reveal()};
+const lines=['Money can follow. Discipline has to go first.','Your time is your first fortune. Spend it on something that grows.','Rich is keeping the promise you made to yourself.','Start small today. Empires dislike waiting.','Skill is the one vault nobody can empty.','Call someone who loves you. That is old money.','Do the boring work. It pays in gold.','Your health is the crown. Wear it carefully.','Earn quietly. Let the results make the noise.','Yesterday is spent. Invest today well.'];
+function reveal(){const b=document.body;b.classList.add('shut');setTimeout(()=>b.classList.add('open'),300);setTimeout(()=>b.classList.remove('shut','open'),2200);
+const d=new Date(),day=Math.floor((d-d.getTimezoneOffset()*6e4)/864e5);let s=+get('au_st')||0,l=+get('au_day')||0;if(l!==day)s=l===day-1?s+1:1;set('au_st',s);set('au_day',day);
+$('line').textContent=lines[day%lines.length];$('streak').textContent='Day '+s+' of your rich mindset. Come back tomorrow.'}
+const card=document.querySelector('.card');
+card.onpointermove=e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform=`perspective(700px) rotateY(${x*24}deg) rotateX(${-y*24}deg)`};
+card.onpointerleave=card.onpointercancel=()=>card.style.transform='';
+const c=$('dust'),g=c.getContext('2d'),p=Array.from({length:70},()=>({x:Math.random(),y:Math.random(),r:Math.random()*1.8+.4,v:Math.random()*.0006+.0002}));
+(function fall(){if(c.width!==innerWidth||c.height!==innerHeight){c.width=innerWidth;c.height=innerHeight}g.clearRect(0,0,c.width,c.height);g.fillStyle='#e8c878';for(const q of p){q.y=(q.y+q.v)%1;g.globalAlpha=.25+.6*Math.random();g.beginPath();g.arc(q.x*c.width,q.y*c.height,q.r,0,7);g.fill()}if(!matchMedia('(prefers-reduced-motion:reduce)').matches)requestAnimationFrame(fall)})();
+</script>
+</body>
+</html>
